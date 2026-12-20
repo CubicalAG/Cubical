@@ -553,7 +553,24 @@ exports.createPages = async ({ graphql, actions }) => {
   });
 };
 
-exports.onCreateWebpackConfig = ({ stage, actions }) => {
+exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
+  if (stage === "build-html" || stage === "develop-html") {
+    actions.setWebpackConfig({
+      module: {
+        rules: [
+          {
+            test: /node_modules[\\/]maplibre-gl/,
+            use: loaders.null(),
+          },
+          {
+            test: /node_modules[\\/]@maplibre[\\/]maplibre-gl-leaflet/,
+            use: loaders.null(),
+          },
+        ],
+      },
+    });
+  }
+
   if (stage.startsWith("build-javascript")) {
     actions.setWebpackConfig({
       module: {
