@@ -1,2 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "18"
+
 [template.environment]
   API_KEY = "Your Prismic API access token"
