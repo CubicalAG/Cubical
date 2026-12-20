@@ -5,6 +5,9 @@
   "license": "MIT",
   "version": "1.0.0",
   "author": "LekoArts <hello@lekoarts.de>",
+  "engines": {
+    "node": ">=18 <19"
+  },
   "scripts": {
     "build": "cross-env GATSBY_EXPERIMENTAL_PAGE_BUILD_ON_DATA_CHANGES=true gatsby build --log-pages",
     "dev": "gatsby develop -o",
@@ -53,10 +56,8 @@
     "gatsby-plugin-typography": "^2.9.0",
     "gatsby-source-prismic": "^2.2.0",
     "gatsby-transformer-sharp": "^2.4.4",
-    "install": "^0.13.0",
     "leaflet": "^1.7.1",
     "lodash": "^4.17.15",
-    "npm": "^6.14.10",
     "prismic-dom": "^2.1.0",
     "prismjs": "^1.19.0",
     "prop-types": "^15.7.2",
